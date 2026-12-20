@@ -8,7 +8,7 @@
 <h3 align="center">Conector de IA do Paddock System</h3>
 
 <p align="center">
-  Gerencie a sua estética automotiva conversando com a IA: agenda, ordens de serviço, orçamentos, garantia de PPF, estoque, compras, equipe, financeiro e nota fiscal.
+  Gerencie a sua estética automotiva conversando com a IA: agenda, ordens de serviço, orçamentos, garantia de PPF, estoque, compras, equipe, financeiro, nota fiscal e relatórios.
 </p>
 
 <p align="center">
@@ -51,6 +51,10 @@ Este repositório guarda a página pública e o `server.json` do conector no [MC
 
 > O orçamento 152 foi aprovado. Abre a OS e pede o sinal por Pix.
 
+> Importa esta planilha de clientes e me mostra antes o que vai entrar.
+
+> Gera um PDF com as OS entregues em novembro e manda por e-mail para o contador.
+
 ## Requisitos
 
 - Estética com o Paddock System no plano **FULL**, com a mensalidade em dia.
@@ -69,11 +73,12 @@ O passo a passo completo, com projetos, Cowork e permissões das ferramentas, es
 
 ## O que a IA pode fazer
 
-São 80 ferramentas. As de leitura só consultam; as de escrita criam ou alteram dados e pedem confirmação no Claude. A lista completa, com o que cada uma faz e os parâmetros, está em [docs/ferramentas.md](docs/ferramentas.md).
+São 84 ferramentas. As de leitura só consultam; as de escrita criam ou alteram dados e pedem confirmação no Claude. A lista completa, com o que cada uma faz e os parâmetros, está em [docs/ferramentas.md](docs/ferramentas.md).
 
 | Área | Consultar | Criar ou alterar |
 | --- | --- | --- |
 | **Resumo do dia** | agenda, esteira, prontos para entregar, pendências e estoque baixo | |
+| **Planilhas, relatórios e envios** | | importar planilha com conferência antes, gerar Excel, PDF ou CSV, enviar por e-mail ou WhatsApp |
 | **Empresa e serviços** | dados da empresa, serviços e pacotes | pacotes, nome das categorias, dados da empresa (só administrador) |
 | **Clientes e veículos** | buscar, ver cadastro | cadastrar e atualizar cliente e veículo |
 | **Leads e pós-venda** | leads, manutenções, clientes para chamar de volta | cadastrar lead, programar manutenção e pós-venda |
@@ -127,13 +132,13 @@ Para relatar uma falha de segurança, veja [SECURITY.md](SECURITY.md).
 
 ## English
 
-**Paddock System** is a management platform for car detailing and paint protection shops in Brazil. This remote MCP server lets a shop's admin or manager work from Claude or any MCP client with OAuth support: get a daily summary, check the schedule and free slots, confirm bookings into work orders, request deposits, follow the work order pipeline through delivery, turn approved quotes into work orders, issue PPF warranties, manage stock, purchases and PPF rolls, staff time and commissions, and follow up leads and returning customers. Finance and invoicing (NFS-e) are optional and off by default.
+**Paddock System** is a management platform for car detailing and paint protection shops in Brazil. This remote MCP server lets a shop's admin or manager work from Claude or any MCP client with OAuth support: get a daily summary, check the schedule and free slots, confirm bookings into work orders, request deposits, follow the work order pipeline through delivery, turn approved quotes into work orders, issue PPF warranties, manage stock, purchases and PPF rolls, staff time and commissions, follow up leads and returning customers, import spreadsheets and generate Excel, PDF or CSV reports. Finance and invoicing (NFS-e) are optional and off by default.
 
 - **Endpoint:** `https://gestao.paddocksystem.com.br/api/mcp` (Streamable HTTP)
 - **Auth:** OAuth 2.1 via WorkOS AuthKit, with Dynamic Client Registration and Client ID Metadata Documents
 - **Access:** Paddock System FULL plan, admin or manager role
 - **Safety:** every tool runs as the signed-in user under the same row-level security as the web panel; nothing can be deleted and no money is transferred
-- **Tools:** 80 tools in 12 areas; see [docs/ferramentas.md](docs/ferramentas.md)
+- **Tools:** 84 tools in 13 areas; see [docs/ferramentas.md](docs/ferramentas.md)
 - **Registry name:** `com.paddocksystem/paddock-system`
 - **Docs:** [paddocksystem.com.br/conector-ia](https://paddocksystem.com.br/conector-ia) · **Privacy:** [paddocksystem.com.br/privacidade#conector-ia](https://paddocksystem.com.br/privacidade#conector-ia) · **Support:** [contato@paddocksystem.com.br](mailto:contato@paddocksystem.com.br)
 

@@ -1,6 +1,6 @@
 # Ferramentas do conector
 
-Lista gerada a partir do servidor (versão 1.3.0). São 80 ferramentas: 33 de leitura e 47 de escrita, das quais 35 alteram ou cancelam dados existentes.
+Lista gerada a partir do servidor (versão 1.4.0). São 84 ferramentas: 34 de leitura e 50 de escrita, das quais 37 alteram ou cancelam dados existentes.
 
 Legenda do tipo:
 
@@ -11,6 +11,7 @@ Legenda do tipo:
 Nenhuma ferramenta apaga dados. Todas rodam como o usuário conectado, com as permissões dele no painel.
 
 - [Resumo do dia](#dia)
+- [Planilhas, relatórios e envios](#planilhas-envios)
 - [Empresa e serviços](#empresa-servicos)
 - [Clientes e veículos](#clientes)
 - [Leads, manutenções e pós-venda](#leads-posvenda)
@@ -32,6 +33,19 @@ Agenda, esteira, prontos para entregar, pendências e estoque baixo numa pergunt
 | Ferramenta | Tipo | O que faz | Parâmetros |
 | --- | --- | --- | --- |
 | **Resumo do dia**<br>`resumo_do_dia` | Leitura | O dia da estética numa leitura só: agenda de hoje, OS em cada etapa, carros prontos e entregas atrasadas, sinais e orçamentos esperando o cliente, leads novos, retornos atrasados e produtos abaixo do mínimo. Com a opção Financeiro ligada, traz também o que entrou hoje e o que falta receber. | nenhum |
+
+<a id="planilhas-envios"></a>
+
+## Planilhas, relatórios e envios
+
+Importa planilhas com conferência antes, gera Excel, PDF ou CSV para baixar e envia por e-mail ou WhatsApp.
+
+| Ferramenta | Tipo | O que faz | Parâmetros |
+| --- | --- | --- | --- |
+| **Importar planilha**<br>`planilha_importar` | Cria | Cadastra em lote a partir de uma planilha, enviada como texto CSV com a linha de cabeçalho (até 300 linhas por vez). clientes: nome e whatsapp, mais sobrenome, e-mail, cpf, endereço, cidade, uf, cep, observações e o veículo (modelo, marca, placa, ano, cor). produtos: nome, mais marca, tipo, unidade, custo, mínimo, sku e saldo inicial. servicos: nome, mais categoria, preço e descrição. atendimentos: data, cliente, carro, serviço, forma de pagamento e valor de serviços já entregues, que viram OS entregue com o pagamento. O que já existe não é duplicado nem alterado. Sem confirmar, devolve só a conferência: o que entra, o que já existe e o que foi recusado, com a linha e o motivo. | `tipo`*, `csv`*, `ano`, `confirmar` |
+| **Gerar planilha ou relatório**<br>`relatorio_gerar` | Leitura | Gera um arquivo para baixar, em planilha do Excel, PDF ou CSV, e devolve o link. Traz clientes, agenda, ordens de serviço, orçamentos do período, um orçamento só (para mandar ao cliente), tabela de serviços, estoque, compras, lançamentos e contas a receber (os dois últimos, só com a opção Financeiro ligada). O link de relatório vale 24 horas e o de orçamento, 30 dias; quem tem o link abre o arquivo. | `tipo`*, `formato`, `de`, `ate`, `orcamento_numero` |
+| **Enviar e-mail**<br>`email_enviar` | Altera | Envia um e-mail em nome da estética para um cliente cadastrado ou para um endereço informado, com ou sem um arquivo gerado pelo conector em anexo. A resposta da pessoa vai para o e-mail da estética. Sem confirmar, devolve só a prévia. Se a estética não tem o envio de e-mail ligado, devolve um link que abre a mensagem pronta no programa de e-mail do usuário, e nada é enviado. | `cliente_id`, `para`, `assunto`*, `mensagem`*, `arquivo`, `confirmar` |
+| **Enviar mensagem por WhatsApp**<br>`whatsapp_enviar` | Altera | Prepara ou envia uma mensagem de WhatsApp para um cliente cadastrado ou para um telefone informado, com ou sem um arquivo gerado pelo conector. Com o WhatsApp oficial conectado e o cliente tendo escrito nas últimas 24 horas, envia pelo número da estética depois da confirmação. Nos outros casos devolve o link que abre a conversa com a mensagem pronta, para o usuário tocar em enviar. | `cliente_id`, `telefone`, `mensagem`*, `arquivo`, `confirmar` |
 
 <a id="empresa-servicos"></a>
 
@@ -157,7 +171,7 @@ Entrada de compra com frete e imposto, fornecedores, ajuste de saldo e metros de
 | **Ver entradas e saídas do estoque**<br>`estoque_movimentos_listar` | Leitura | Histórico de um período: compras (valor, fornecedor, nota, lote), movimentos de saldo (entrada, saída, ajuste) e movimentos dos rolos de PPF. | `produto_id`, `de`, `ate`, `limite` |
 | **Ajustar saldo do estoque**<br>`estoque_ajustar` | Altera | Corrige o saldo de um produto ou insumo sem registrar compra: entrada (soma), saida (tira, sem passar do saldo) ou contagem (o saldo passa a ser a quantidade contada). Não mexe no custo nem no Financeiro. Metros de película ficam no rolo, não aqui. | `produto_id`*, `tipo`*, `quantidade`*, `motivo`*, `repetir` |
 | **Ver rolos de PPF**<br>`ppf_rolos_listar` | Leitura | Lista os rolos de película com metros restantes, custo e venda por metro, lote e local, e o total de metros por produto. Sem os já finalizados, salvo se pedido. | `produto_id`, `status`, `busca`, `incluir_finalizados`, `limite` |
-| **Dar entrada em rolo de PPF**<br>`ppf_rolo_cadastrar` | Cria | Cadastra um ou mais rolos iguais de uma película (produto do tipo pelicula_ppf). Os valores são por rolo. O custo por metro sai de (compra + frete + imposto) ÷ comprimento, e o custo da película é recalculado. O sistema não lança a compra do rolo no Financeiro. | `produto_id`*, `comprimento_m`*, `valor_compra`*, `quantidade_rolos`, `valor_frete`, `valor_imposto`, `custo_por_metro`, `preco_venda_m`, `largura_m`, `fornecedor_id`, `lote`, `localizacao`, `data_compra`, `observacoes`, `repetir` |
+| **Dar entrada em rolo de PPF**<br>`ppf_rolo_cadastrar` | Cria | Cadastra um ou mais rolos iguais de uma película (produto do tipo pelicula_ppf). Os valores são por rolo. O custo por metro sai de (compra + frete + imposto) ÷ comprimento, e o custo da película é recalculado. O sistema lança sozinho a saída no Financeiro, na data da compra. | `produto_id`*, `comprimento_m`*, `valor_compra`*, `quantidade_rolos`, `valor_frete`, `valor_imposto`, `custo_por_metro`, `preco_venda_m`, `largura_m`, `fornecedor_id`, `lote`, `localizacao`, `data_compra`, `observacoes`, `repetir` |
 | **Dar baixa ou ajustar rolo de PPF**<br>`ppf_rolo_movimentar` | Altera | Registra metros num rolo: consumo (aplicado num carro), retalho_gerado (sobra cortada) ou ajuste (positivo devolve, negativo tira). Não deixa o rolo ficar negativo nem passar do comprimento original. Aceita o número da OS em que a película foi aplicada. | `rolo_id`, `codigo`, `tipo`*, `metros`*, `os_numero`, `descricao`, `repetir` |
 
 <a id="pessoal-tributario"></a>

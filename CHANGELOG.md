@@ -2,6 +2,14 @@
 
 As versões seguem o `version` do [`server.json`](server.json) e o `serverInfo.version` do servidor.
 
+## 1.4.0 (2026-12-20)
+
+- 84 ferramentas em 13 áreas.
+- Importar planilha (clientes e veículos, produtos, serviços, atendimentos), com conferência antes de gravar.
+- Gerar relatório em Excel, PDF ou CSV, entregue por link temporário.
+- Enviar por e-mail ou WhatsApp (API oficial ou link pronto).
+- Compras de estoque: a compra nova soma no saldo, atualiza o custo também quando registrada por gerente, e rolo de PPF vira saída no Financeiro.
+
 ## 1.3.0 (2026-12-20)
 
 - 80 ferramentas em 12 áreas.
