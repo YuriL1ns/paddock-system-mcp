@@ -1,0 +1,49 @@
+name: Publicar no MCP Registry
+
+# Roda só quando alguém clica em "Run workflow" na aba Actions.
+# Precisa do segredo MCP_PRIVATE_KEY (chave Ed25519 em hexadecimal) em
+# Settings → Secrets and variables → Actions. A chave pública correspondente
+# fica no registro TXT da raiz de paddocksystem.com.br.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: mcp-registry
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar o mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help > /dev/null
+
+      - name: Validar
+        run: ./mcp-publisher validate server.json
+
+      - name: Entrar com o domínio (DNS)
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$MCP_PRIVATE_KEY" ]; then
+            echo "::error::Falta o segredo MCP_PRIVATE_KEY."
+            exit 1
+          fi
+          ./mcp-publisher login dns --domain "paddocksystem.com.br"
+
+      - name: Publicar
+        run: ./mcp-publisher publish server.json
+
+      - name: Conferir no registry
+        run: |
+          sleep 5
+          curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.paddocksystem/paddock-system" | head -c 2000

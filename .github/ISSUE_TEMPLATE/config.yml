@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Suporte do Paddock System
+    url: mailto:contato@paddocksystem.com.br
+    about: Dúvidas de uso, conexão ou acesso ao conector.
+  - name: Relatar falha de segurança
+    url: https://github.com/YuriL1ns/paddock-system-mcp/blob/main/SECURITY.md
+    about: Não abra issue pública; siga as instruções de segurança.
+  - name: Documentação do conector
+    url: https://paddocksystem.com.br/conector-ia
+    about: Passo a passo para conectar e usar no Claude.
