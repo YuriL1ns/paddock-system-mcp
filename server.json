@@ -2,17 +2,35 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.paddocksystem/paddock-system",
   "title": "Paddock System",
-  "description": "Run a car detailing shop from AI: schedule, work orders, quotes, PPF warranty, stock and finance.",
-  "version": "1.1.0",
+  "description": "Run a car detailing shop from AI: schedule, work orders, quotes, stock, staff, finance and invoices.",
+  "version": "1.3.0",
   "websiteUrl": "https://paddocksystem.com.br/conector-ia",
   "repository": {
     "url": "https://github.com/YuriL1ns/paddock-system-mcp",
     "source": "github"
   },
   "icons": [
-    { "src": "https://paddocksystem.com.br/marca/paddock-favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
-    { "src": "https://paddocksystem.com.br/marca/favicon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
-    { "src": "https://paddocksystem.com.br/marca/favicon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }
+    {
+      "src": "https://paddocksystem.com.br/marca/paddock-favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://paddocksystem.com.br/marca/favicon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://paddocksystem.com.br/marca/favicon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
   ],
   "remotes": [
     {

@@ -8,7 +8,7 @@
 <h3 align="center">Conector de IA do Paddock System</h3>
 
 <p align="center">
-  Gerencie a sua estética automotiva conversando com a IA: agenda, ordens de serviço, orçamentos, garantia de PPF, estoque e financeiro.
+  Gerencie a sua estética automotiva conversando com a IA: agenda, ordens de serviço, orçamentos, garantia de PPF, estoque, compras, equipe, financeiro e nota fiscal.
 </p>
 
 <p align="center">
@@ -47,6 +47,10 @@ Este repositório guarda a página pública e o `server.json` do conector no [MC
 
 > Quanto falta receber este mês?
 
+> Me dá o resumo do dia: o que entra, o que está pronto para entregar e o que está acabando no estoque.
+
+> O orçamento 152 foi aprovado. Abre a OS e pede o sinal por Pix.
+
 ## Requisitos
 
 - Estética com o Paddock System no plano **FULL**, com a mensalidade em dia.
@@ -65,26 +69,30 @@ O passo a passo completo, com projetos, Cowork e permissões das ferramentas, es
 
 ## O que a IA pode fazer
 
-São 47 ferramentas. As de leitura só consultam; as de escrita criam ou alteram dados e pedem confirmação no Claude. A lista completa, com o que cada uma faz e os parâmetros, está em [docs/ferramentas.md](docs/ferramentas.md).
+São 80 ferramentas. As de leitura só consultam; as de escrita criam ou alteram dados e pedem confirmação no Claude. A lista completa, com o que cada uma faz e os parâmetros, está em [docs/ferramentas.md](docs/ferramentas.md).
 
 | Área | Consultar | Criar ou alterar |
 | --- | --- | --- |
-| **Agenda** | agenda, horários vagos | criar, remarcar, confirmar (abre a OS), cancelar |
-| **Clientes e veículos** | buscar, ver cadastro | cadastrar cliente e veículo, atualizar cliente |
-| **Ordens de serviço** | listar, ver, checklist | mover na esteira, preencher checklist, link de fotos, link público para o cliente |
-| **Orçamentos** | listar, ver | criar (com cliente e veículo novos, desconto), alterar e mudar status |
-| **Garantia de PPF** | listar certificados | criar certificado com link do termo |
-| **Serviços e estoque** | serviços, pacotes, estoque, etapas | pacotes, produtos, categorias, etapas com insumos |
-| **Precificação** | custo e margem de cada pacote | parâmetros de custo e preço (só administrador) |
-| **Empresa, Pessoal e Tributário** | dados, equipe, alíquotas | só administrador |
-| **Financeiro** (opcional) | resumo e DRE, lançamentos, contas a receber | registrar pagamento de OS e lançamento novo |
+| **Resumo do dia** | agenda, esteira, prontos para entregar, pendências e estoque baixo | |
+| **Empresa e serviços** | dados da empresa, serviços e pacotes | pacotes, nome das categorias, dados da empresa (só administrador) |
+| **Clientes e veículos** | buscar, ver cadastro | cadastrar e atualizar cliente e veículo |
+| **Leads e pós-venda** | leads, manutenções, clientes para chamar de volta | cadastrar lead, programar manutenção e pós-venda |
+| **Agenda** | agenda, horários vagos | criar, remarcar, confirmar (abre a OS), cancelar, pedir o sinal por Pix |
+| **Ordens de serviço** | listar, ver, checklist | mover na esteira, incluir serviço, checklist, links de fotos e do cliente, entregar |
+| **Orçamentos e garantias** | orçamentos, certificados | criar e alterar orçamento, aprovar e abrir a OS, criar garantia de PPF |
+| **Estoque e precificação** | estoque, etapas, custo e margem | produtos, categorias, etapas com insumos, parâmetros de preço (só administrador) |
+| **Compras e rolos de PPF** | fornecedores, movimentações, rolos | entrada de compra, fornecedores, ajuste de saldo, rolos de película |
+| **Pessoal e Tributário** | equipe, ponto, comissões, alíquotas | só administrador: pessoas, contratos, férias, ponto, escala, comissões, tributos |
+| **Financeiro** (opcional) | resumo e DRE, lançamentos, a receber, despesas fixas | registrar pagamento, gerar cobrança da OS, lançamento novo, despesa fixa |
+| **Nota fiscal** (opcional) | nota da OS, notas do mês | emitir NFS-e de OS paga (com prévia), atualizar a situação |
 
-O Financeiro vem desligado. O administrador liga em **Configurações da empresa → Conector de IA**.
+O Financeiro e a nota fiscal vêm desligados. O administrador liga em **Configurações da empresa → Conector de IA**.
 
 ### O que o conector não faz
 
 - Não apaga nada. Nenhuma ferramenta exclui dados.
-- Não edita nem apaga lançamento do Financeiro, não entrega OS, não emite nota fiscal e não cobra nem transfere dinheiro.
+- Não edita nem apaga lançamento do Financeiro, não cancela nota fiscal, não estorna cobrança e não transfere dinheiro.
+- Não corrige ponto já batido nem fecha ou paga comissão.
 - Não lê senhas, chaves de integração nem configurações de acesso.
 - Não envia fotos. A ferramenta de fotos devolve o link do checklist para abrir no celular.
 
@@ -119,13 +127,13 @@ Para relatar uma falha de segurança, veja [SECURITY.md](SECURITY.md).
 
 ## English
 
-**Paddock System** is a management platform for car detailing and paint protection shops in Brazil. This remote MCP server lets a shop's admin or manager work from Claude or any MCP client with OAuth support: check the schedule and free slots, confirm bookings into work orders, follow the work order pipeline and checklist, build complete quotes, issue PPF warranties, and manage services, stock and pricing. Finance tools are optional and off by default.
+**Paddock System** is a management platform for car detailing and paint protection shops in Brazil. This remote MCP server lets a shop's admin or manager work from Claude or any MCP client with OAuth support: get a daily summary, check the schedule and free slots, confirm bookings into work orders, request deposits, follow the work order pipeline through delivery, turn approved quotes into work orders, issue PPF warranties, manage stock, purchases and PPF rolls, staff time and commissions, and follow up leads and returning customers. Finance and invoicing (NFS-e) are optional and off by default.
 
 - **Endpoint:** `https://gestao.paddocksystem.com.br/api/mcp` (Streamable HTTP)
 - **Auth:** OAuth 2.1 via WorkOS AuthKit, with Dynamic Client Registration and Client ID Metadata Documents
 - **Access:** Paddock System FULL plan, admin or manager role
-- **Safety:** every tool runs as the signed-in user under the same row-level security as the web panel; nothing can be deleted and no money is moved
-- **Tools:** 47 tools across scheduling, work orders, quotes, warranties, stock, pricing, staff, tax and finance; see [docs/ferramentas.md](docs/ferramentas.md)
+- **Safety:** every tool runs as the signed-in user under the same row-level security as the web panel; nothing can be deleted and no money is transferred
+- **Tools:** 80 tools in 12 areas; see [docs/ferramentas.md](docs/ferramentas.md)
 - **Registry name:** `com.paddocksystem/paddock-system`
 - **Docs:** [paddocksystem.com.br/conector-ia](https://paddocksystem.com.br/conector-ia) · **Privacy:** [paddocksystem.com.br/privacidade#conector-ia](https://paddocksystem.com.br/privacidade#conector-ia) · **Support:** [contato@paddocksystem.com.br](mailto:contato@paddocksystem.com.br)
 

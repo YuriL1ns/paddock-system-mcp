@@ -12,6 +12,6 @@
 | "Disponível no plano FULL" | O conector faz parte do plano FULL. Fale com a gente para mudar de plano. |
 | "Só administrador ou gerente pode usar" | Peça ao administrador da estética para ajustar o seu papel na Equipe. |
 | "O acesso está bloqueado por mensalidade em atraso" | Regularize a mensalidade e tente de novo. |
-| "O Financeiro pelo conector está desligado" | O administrador liga em Configurações da empresa → Conector de IA. |
+| "O Financeiro pelo conector está desligado" | O administrador liga em Configurações da empresa → Conector de IA. A nota fiscal segue a mesma opção. |
 
 Clientes da estética (donos dos veículos) devem falar primeiro com a própria estética.

@@ -2,6 +2,16 @@
 
 As versões seguem o `version` do [`server.json`](server.json) e o `serverInfo.version` do servidor.
 
+## 1.3.0 (2026-12-20)
+
+- 80 ferramentas em 12 áreas.
+- Resumo do dia numa pergunta só: agenda, esteira, prontos para entregar, pendências e estoque baixo.
+- Orçamento aprovado vira OS; pedido de sinal do agendamento por Pix; cobrança da OS (Pix, boleto ou cartão) e conferência do pagamento; entrega da OS.
+- Clientes para chamar de volta, leads, manutenções e pós-venda.
+- Compras com frete e imposto, fornecedores, ajuste de saldo e rolos de PPF; serviço incluído na OS com baixa de película.
+- Ponto, escala e comissões (só administrador); edição de veículo; despesas fixas.
+- Nota fiscal (NFS-e) ligada à OS paga, com prévia antes de emitir. Segue a opção do Financeiro; cancelar nota continua só no painel.
+
 ## 1.1.0 (2026-12-19)
 
 - Primeira versão pública do conector, enviada ao diretório de conectores da Anthropic.
